@@ -17,6 +17,11 @@ if not exist "dist\CatalogueStudio\CatalogueStudio.exe" goto source
 goto finish
 
 :source
+if not exist ".venv\Scripts\python.exe" goto system_python
+".venv\Scripts\python.exe" -B -m auto_upload.ui.catalogue_app %*
+goto finish
+
+:system_python
 python -B -m auto_upload.ui.catalogue_app %*
 
 :finish

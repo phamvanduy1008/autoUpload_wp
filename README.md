@@ -2,14 +2,9 @@
 
 ## Chạy từ mã nguồn
 
-Cài Python 3.11 trên Windows. Mở PowerShell tại thư mục dự án và chạy các lệnh sau.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-.\.venv\Scripts\python.exe -m auto_upload.ui.catalogue_app
-```
+1. Cài Python 3.11 bản 64-bit trên Windows và kết nối Internet.
+2. Sau khi clone, nhấp đúp **Cai_dat_lan_dau.cmd**. File này gọi `tools/setup.ps1` để tạo môi trường `.venv`, cài thư viện và tạo `.env` nếu chưa có. Ứng dụng sẽ tự mở khi cài xong.
+3. Những lần sau, nhấp đúp **Mo_tool.cmd**. Khi `requirements.txt` thay đổi, chạy lại **Cai_dat_lan_dau.cmd** để cập nhật thư viện. Cấu hình hiện có được giữ nguyên.
 
 Cấu hình kênh trong **Cài đặt** hoặc điền thông tin riêng vào `.env` rồi mở lại ứng dụng. Không đưa `.env`, dữ liệu dự án hay bản sao lưu lên Git. Để chia sẻ bản chạy sẵn, đóng gói riêng thư mục `dist/CatalogueStudio/` và đính kèm vào GitHub Releases.
 
