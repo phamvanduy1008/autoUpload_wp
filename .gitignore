@@ -1,0 +1,52 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+/sites.json
+/channels.json
+*.pem
+*.key
+
+# Python, editors and temporary files
+__pycache__/
+*.py[cod]
+.venv/
+/venv/
+.phase0_lib/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+/.idea/
+/.vscode/
+Thumbs.db
+.DS_Store
+*.log
+*.tmp
+*.bak
+/tmp/
+/.github/modernize/.runtime/
+
+# Local projects and exports. Keep docs/examples/den-led.pdf for EXE tests.
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+/output/
+/archive/
+/automation_data/
+/*.pdf
+/*.csv
+/*.xlsx
+/*.zip
+/batch-*.json
+/docs/images/
+
+# Rebuildable Windows bundle and tooling
+.build-tools/
+build/
+dist/
+/.build-*/
+/.trim-*/
+/*.spec
