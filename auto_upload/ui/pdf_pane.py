@@ -155,6 +155,8 @@ class PdfPane(QWidget):
 
     def clear_project(self):
         if self.doc is not None:self.doc.close()
+        self.pick.setVisible(True)
+        self.cut.setVisible(True)
         self.doc=self.source=self.root=None
         self.rows=[]
         self.mode.clear()
@@ -179,7 +181,13 @@ class PdfPane(QWidget):
         role(self.cut,"")
         self.cut.setEnabled(False)
         self.refresh()
-        if self.project_root==root and (root/"source.pdf").is_file():
+        imported = self.project_root==root and json.loads((root/"project.json").read_text("utf8")).get("imported")
+        self.pick.setVisible(not imported)
+        self.cut.setVisible(not imported)
+        if imported:
+            note = "  ·  PDF gốc trong thư mục dự án" if (root/"original.pdf").is_file() else ""
+            self.info.setText(f"Đã nhập từ ZIP  ·  {len(self.rows)} sản phẩm{note}")
+        elif self.project_root==root and (root/"source.pdf").is_file():
             self.load(root/"source.pdf")
             if self.rows:
                 self.mode.setCurrentIndex(self.mode.findData("images"))
@@ -288,6 +296,7 @@ class PdfPane(QWidget):
             self.caption.setText(f'{row["stt"]}   ·   {name or row["sku"] or "Sản phẩm"}')
             y = 0
             for key, title in (("path", "Ảnh toàn dòng"), ("image_path", "Ảnh sản phẩm")):
+                if not row.get(key):continue
                 path = (self.root / row[key]).resolve()
                 pix = QPixmap(str(path)) if path.is_relative_to(self.root) else QPixmap()
                 label = title if not pix.isNull() else title + " · Chưa có ảnh"

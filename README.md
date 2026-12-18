@@ -24,6 +24,14 @@ Tên dự án hiện dưới **Catalogue Studio** ở mọi tab. Khi đổi dự
 - **Quét lại** kiểm tra dữ liệu đã lưu. Sau khi ảnh đã được sao chép, muốn bổ sung ảnh từ nguồn cũ, hãy dùng **+ Upload ảnh**. Tệp trùng được bỏ qua.
 - **Quản lý → Mở thư mục dự án** mở thư mục đang dùng. Dự án mới lưu `project.json`, `metadata.json` và `progress.json` ngay trong thư mục này. Dự án cũ giữ nguyên vị trí. Sao lưu cả `output/` và `automation_data/` để giữ danh sách dự án, dữ liệu cũ, cài đặt và lịch sử đăng.
 
+## Bàn giao dự án bằng ZIP
+
+- **Tổng quan → Quản lý → Xuất dự án (.zip)**. Gói mặc định gồm sản phẩm, giá lẻ, ảnh sản phẩm, nội dung AI hiện tại, SEO và trạng thái duyệt của kênh đang chọn. Với dự án ảnh, gói còn chứa các ảnh đang chờ và kết quả nghiên cứu. Tệp nằm trong thùng rác, phiên bản bài cũ, cấu hình đăng nhập và bản sao SQLite không được xuất.
+- Mặc định bỏ ảnh toàn dòng và các cột nội bộ. Các tiêu đề nhóm có điều kiện thương mại được đổi thành số nhóm. Chỉ bật **Dữ liệu nội bộ** và **Kèm PDF gốc** khi người nhận được phép xem giá sỉ. Kiểm tra cả phần chữ, hình ảnh và thông tin do người dùng tự nhập trước khi gửi.
+- Trên máy nhận, chọn kênh cần dùng trước khi nhập. Vào **Tổng quan → Quản lý → Nhập dự án (.zip)**, chọn ZIP trực tiếp, đặt tên chưa sử dụng và xác nhận. Chỉ giữ dấu duyệt từ người gửi tin cậy. Dấu duyệt được lưu theo kênh và nội dung bài. Khi đổi kênh, số bài đã duyệt có thể khác.
+- **Lịch sử đăng** là tùy chọn gồm ID, trạng thái gần nhất, lịch đã hẹn và liên kết theo SKU. Chỉ được nhập khi website khớp. Thông tin đã có ở máy nhận được ưu tiên. Nhập ZIP không gửi yêu cầu đăng bài. Trước khi đăng lên website đã có sản phẩm, hãy đồng bộ để đối chiếu trạng thái thực tế.
+- Bản nhận nằm tại `output/<tên mới>/`. Mở tab Sản phẩm để xem bài hoặc viết tiếp. Nếu gửi kèm PDF, bản gốc nằm tại `original.pdf`. Muốn cắt lại PDF, tạo dự án khác để giữ nguyên dữ liệu đã nhận. ZIP không mã hóa, hãy gửi qua kênh riêng.
+
 ## Nhập PDF
 
 1. Tạo dự án **Catalogue PDF** rồi bấm **Chọn PDF**. Ứng dụng sao chép tệp vào `output/<tên dự án>/source.pdf` và hiển thị bản xem trước. Mỗi dự án PDF dùng một file nguồn. Tạo dự án khác nếu muốn cắt một catalogue khác.

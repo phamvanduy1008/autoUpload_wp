@@ -29,6 +29,8 @@ def store_pdf(root,source):
     spec=read(marker)
     if spec.get("format")!="catalogue-v1" or spec.get("kind")!="pdf":
         raise ValueError("Hãy chọn dự án PDF.")
+    if spec.get("imported"):
+        raise ValueError("Tạo dự án mới để cắt PDF khác. Dữ liệu đã nhập sẽ được giữ nguyên.")
     target=root/"source.pdf"
     digest=fingerprint(source)
     if spec.get("sha256") and spec["sha256"]!=digest:
